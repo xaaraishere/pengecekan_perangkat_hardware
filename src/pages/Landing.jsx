@@ -5,14 +5,14 @@ import gear_logo from "../assets/images/logo_landing.png";
 
 export default function Landing() {
   return (
-    <div data-theme="dark" className="min-h-[100dvh] w-full bg-gradient-to-b from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-x-hidden flex flex-col font-sans">
+    <div data-theme="dark" className="app-safe-bottom app-safe-x min-h-[100dvh] w-full bg-gradient-to-b from-blue-900 via-blue-700 to-indigo-900 text-white relative overflow-x-hidden flex flex-col font-sans">
       {/* Background Ambient Ornaments */}
       <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
       <div className="pointer-events-none absolute top-1/2 -right-24 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-blue-400/15 blur-3xl" />
 
       {/* NAVBAR */}
-      <nav className="sticky top-0 z-50 w-full backdrop-blur-md bg-blue-950/40 border-b border-white/10 flex-none">
+      <nav className="app-safe-top sticky top-0 z-50 w-full backdrop-blur-md bg-blue-950/40 border-b border-white/10 flex-none">
         <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-3 sm:py-4">
           {/* Logo & Brand */}
           <div className="flex items-center gap-2.5 sm:gap-3 group">

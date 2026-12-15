@@ -415,7 +415,7 @@ export default function Login() {
   };
 
   return (
-    <div data-theme="dark" className="min-h-[100dvh] w-full bg-slate-950 text-slate-100 flex flex-col justify-between relative overflow-x-hidden">
+    <div data-theme="dark" className="app-safe-top app-safe-bottom app-safe-x min-h-[100dvh] w-full bg-slate-950 text-slate-100 flex flex-col justify-between relative overflow-x-hidden">
       {/* Background Ambience: UNIKOM Deep Blue Theme */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-950 via-slate-900 to-indigo-950 opacity-90 pointer-events-none" />
       <div className="absolute top-0 -left-20 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />

@@ -78,7 +78,11 @@ export default function FloatingPwaInstall() {
   // Tampilan minimized (floating action button kecil)
   if (isMinimized) {
     return (
-      <div data-theme="dark" className="fixed bottom-4 right-4 z-40">
+      <div
+        data-theme="dark"
+        className="fixed bottom-4 right-4 z-40"
+        style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+      >
         <button
           type="button"
           onClick={() => {
@@ -111,6 +115,7 @@ export default function FloatingPwaInstall() {
       <aside
         aria-label="Promosi Instalasi Aplikasi"
         className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-40 bg-white/95 backdrop-blur-md text-slate-900 rounded-2xl shadow-2xl border border-slate-200/90 p-3.5 transition-all animate-in fade-in slide-in-from-bottom-3 duration-300"
+        style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
       >
         <div className="flex items-center gap-3">
           {/* Logo AP2SC */}
@@ -166,7 +171,10 @@ export default function FloatingPwaInstall() {
 
       {/* Modal Petunjuk Instalasi Khusus iOS Safari */}
       {showIosGuide && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4"
+          style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+        >
           <div className="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">

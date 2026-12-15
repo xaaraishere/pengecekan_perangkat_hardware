@@ -13,7 +13,7 @@ const PRAKTIKUM_NAMES = Object.values(PRAKTIKUMS)
 
 export default function DashboardAsisten() {
   return (
-    <div className="relative min-h-[calc(100dvh-3.5rem)] w-full overflow-x-hidden md:min-h-dvh">
+    <div className="app-page relative w-full overflow-x-hidden">
       {/* === FULL BLACK BACKGROUND === */}
       <div className="fixed inset-0 -z-50 bg-slate-950" />
 

@@ -389,7 +389,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
   const labName = labNameFromCode(labCode);
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] text-slate-100 pb-28 md:min-h-dvh">
+    <div className="app-page text-slate-100 pb-28">
       <form onSubmit={onSubmit} className="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8">
 
         {/* Header Title Section */}
@@ -993,7 +993,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
         {/* ========================================================
             STICKY BOTTOM SUBMIT BAR (Mobile & Desktop)
            ======================================================== */}
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-slate-950/90 backdrop-blur-md border-t border-hairline/10 py-3 px-4 sm:px-6 lg:pl-64">
+        <div className="app-fixed-bottom fixed bottom-0 left-0 right-0 z-40 bg-slate-950/90 backdrop-blur-md border-t border-hairline/10 pt-3">
           <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
             {/* Status Checklist ringkas */}
             <div className="flex items-center gap-2 text-xs">

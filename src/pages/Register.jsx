@@ -113,7 +113,16 @@ export default function Register() {
   };
 
   return (
-    <div data-theme="dark" className="fixed inset-0 z-0 bg-gradient-to-b from-blue-700 via-blue-600 to-indigo-700 grid place-items-center px-4 sm:px-6 p-10 overflow-y-auto">
+    <div
+      data-theme="dark"
+      className="fixed inset-0 z-0 bg-gradient-to-b from-blue-700 via-blue-600 to-indigo-700 grid place-items-center px-4 sm:px-6 p-10 overflow-y-auto"
+      style={{
+        paddingTop: "calc(2.5rem + env(safe-area-inset-top, 0px))",
+        paddingBottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))",
+        paddingLeft: "calc(2.5rem + env(safe-area-inset-left, 0px))",
+        paddingRight: "calc(2.5rem + env(safe-area-inset-right, 0px))",
+      }}
+    >
       <main className="w-full max-w-md max-h-[90svh]">
         <div className="bg-white/95 backdrop-blur rounded-2xl shadow-xl p-5 sm:p-8">
           <div className="rounded-2xl p-5 sm:p-8 mx-5">

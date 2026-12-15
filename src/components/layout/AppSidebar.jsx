@@ -204,7 +204,7 @@ export default function AppSidebar({
     <>
       {/* Mobile topbar */}
       <nav
-        className={`fixed inset-x-0 top-0 z-40 border-b shadow-lg backdrop-blur-md md:hidden ${mobileTopbarCls}`}
+        className={`app-mobile-topbar fixed inset-x-0 top-0 z-40 border-b shadow-lg backdrop-blur-md md:hidden ${mobileTopbarCls}`}
       >
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link
@@ -278,7 +278,7 @@ export default function AppSidebar({
             role="dialog"
             aria-modal="true"
             aria-label="Menu navigasi"
-            className={`fixed inset-y-0 right-0 z-50 flex w-[min(18rem,85vw)] flex-col shadow-2xl ${mobilePanelBg}`}
+            className={`app-mobile-drawer fixed inset-y-0 right-0 z-50 flex w-[min(18rem,85vw)] flex-col shadow-2xl ${mobilePanelBg}`}
           >
             <div className={`flex h-14 shrink-0 items-center justify-between border-b px-4 ${borderCls}`}>
               <Link
@@ -339,7 +339,7 @@ export default function AppSidebar({
 
       {/* Desktop sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col transition-[width] duration-200 md:flex ${
+        className={`app-sidebar-safe fixed inset-y-0 left-0 z-40 hidden flex-col transition-[width] duration-200 md:flex ${
           isLight
             ? "border-r border-line bg-surface text-ink"
             : `text-white shadow-2xl ${shellBg}`

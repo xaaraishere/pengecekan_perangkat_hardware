@@ -100,16 +100,85 @@ input:-webkit-autofill:active {
 }
 
 
+/* Safe area iOS: navbar dan konten tidak masuk ke notch/status bar atau home indicator. */
+.app-mobile-topbar {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.app-mobile-drawer {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-sidebar-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.app-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.app-safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.app-page {
+  min-height: calc(
+    100dvh - 3.5rem - env(safe-area-inset-top, 0px) -
+      env(safe-area-inset-bottom, 0px)
+  );
+}
+
+.app-fixed-bottom {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(1rem + env(safe-area-inset-left, 0px));
+  padding-right: calc(1rem + env(safe-area-inset-right, 0px));
+}
+
 /* Shell aplikasi: ruang topbar mobile dan sidebar desktop diatur di satu tempat. */
 .app-content {
-  padding-top: 3.5rem;
+  padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+@media (min-width: 640px) {
+  .app-fixed-bottom {
+    padding-left: calc(1.5rem + env(safe-area-inset-left, 0px));
+    padding-right: calc(1.5rem + env(safe-area-inset-right, 0px));
+  }
 }
 
 @media (min-width: 768px) {
   .app-content {
-    padding-top: 0;
-    padding-left: var(--sidebar-w, 14rem);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: calc(var(--sidebar-w, 14rem) + env(safe-area-inset-left, 0px));
+    padding-right: env(safe-area-inset-right, 0px);
     transition: padding-left 200ms ease;
+  }
+
+  .app-page {
+    min-height: calc(
+      100dvh - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-fixed-bottom {
+    padding-left: calc(16rem + env(safe-area-inset-left, 0px));
   }
 }
 
