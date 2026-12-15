@@ -68,7 +68,7 @@ export default function Landing() {
                 Website Manajemen
               </span>{" "}
               <br />
-              Perangkat Lab
+              Perangkat-Lab
             </h1>
 
             <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg text-blue-100/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
