@@ -1,8 +1,21 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import ApprovalBadge from "@/components/ui/ApprovalBadge";
 import TablePage from "@/components/ui/TablePage";
+import {
+  labNameFromCode,
+  praktikumNameFromCode,
+} from "@/features/praktikum/constants";
 import { fetchDetailHistory } from "@/features/praktikum/api";
-import { getRejectionReason } from "@/features/praktikum/helpers";
+import {
+  getApprovalStatus,
+  getClassName,
+  getDosenName,
+  getPertemuan,
+  getRejectionReason,
+  getUserName,
+  toAbsoluteUrl,
+} from "@/features/praktikum/helpers";
 
 const columns = [
   { key: "no", header: "#" },
@@ -69,6 +82,22 @@ export default function HistoryDetail() {
   }, [idHistory]);
 
   const rejectionReason = getRejectionReason(history);
+  const fotoUrl = toAbsoluteUrl(history?.ttd);
+  const pertemuan = getPertemuan(history);
+  const praktikumName =
+    history?.tipePraktikumModel?.namaPraktikum ||
+    (history?.idPraktikum ? praktikumNameFromCode(history.idPraktikum) : "");
+  const labName = history?.idLab ? labNameFromCode(history.idLab) : "";
+  const infoItems = [
+    { label: "Praktikum", value: praktikumName || "—" },
+    { label: "Lab", value: labName || "—" },
+    { label: "Hari/Tanggal", value: history?.tanggal || "—" },
+    { label: "Pertemuan", value: pertemuan === "" ? "—" : pertemuan },
+    { label: "Kelas", value: getClassName(history) || "—" },
+    { label: "Dosen", value: getDosenName(history) || "—" },
+    { label: "Asisten", value: getUserName(history) || "—" },
+    { label: "Waktu", value: history?.waktu || "—" },
+  ];
 
   return (
     <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8">
@@ -93,6 +122,64 @@ export default function HistoryDetail() {
             {rejectionReason}
           </p>
         </div>
+      )}
+      {history && (
+        <section className="mb-5 rounded-2xl border border-hairline/10 bg-slate-900/80 p-4 sm:p-5 shadow-sm backdrop-blur">
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+              Informasi Laporan
+            </h2>
+            <ApprovalBadge value={getApprovalStatus(history)} />
+          </div>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+            {infoItems.map((item) => (
+              <div key={item.label}>
+                <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                  {item.label}
+                </dt>
+                <dd className="mt-0.5 text-xs text-ink sm:text-sm break-words">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {history?.tindakLanjut && (
+            <div className="mt-4 border-t border-hairline/10 pt-3">
+              <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                Tindak Lanjut
+              </p>
+              <p className="mt-1 whitespace-pre-line text-xs text-ink sm:text-sm">
+                {history.tindakLanjut}
+              </p>
+            </div>
+          )}
+          <div className="mt-4 border-t border-hairline/10 pt-4">
+            <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-300">
+              Foto Laporan
+            </h3>
+            {fotoUrl ? (
+              <div className="flex justify-center">
+                <a
+                  href={fotoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-block overflow-hidden rounded-xl border border-hairline/15 bg-slate-950/40 transition hover:border-blue-500/50"
+                  title="Buka foto laporan ukuran penuh"
+                >
+                  <img
+                    src={fotoUrl}
+                    alt="Foto laporan praktikum"
+                    className="mx-auto block h-auto max-h-[50vh] w-auto max-w-full object-contain sm:max-h-80 sm:max-w-md"
+                  />
+                </a>
+              </div>
+            ) : (
+              <div className="grid h-36 place-items-center rounded-xl border border-dashed border-hairline/15 bg-slate-950/40 px-3 text-center text-xs text-slate-400">
+                Foto laporan belum tersedia.
+              </div>
+            )}
+          </div>
+        </section>
       )}
       <TablePage
         title="Detail History"

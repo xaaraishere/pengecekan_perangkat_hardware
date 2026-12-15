@@ -116,7 +116,13 @@ function IconHistory({ className }) {
 
 export const adminNav = [
   { type: "link", label: "Dashboard", to: "/dashboard_admin", icon: IconDashboard },
-  { type: "link", label: "Persetujuan", to: "/admin/persetujuan", icon: IconApproval },
+  {
+    type: "link",
+    label: "Persetujuan",
+    to: "/admin/persetujuan",
+    icon: IconApproval,
+    pendingBadge: true,
+  },
   { type: "link", label: "BAP Gaji", to: "/admin/bap", icon: IconReport, hint: "Rekap BAP Gaji" },
   { type: "link", label: "Absensi", to: "/admin/absensi", icon: IconAttendance },
   { type: "section", label: "Laboratorium" },

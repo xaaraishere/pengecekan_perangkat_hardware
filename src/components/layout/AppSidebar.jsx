@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { adminNav, asistenNav } from "./navConfig";
 import { useTheme } from "@/contexts/ThemeContext";
+import { usePendingApprovalCount } from "@/features/praktikum/usePendingApprovalCount";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 function Chevron({ className }) {
@@ -34,6 +35,7 @@ export default function AppSidebar({
   logoSrc = "/assets/images/logo_unikom.ico",
 }) {
   const isAdmin = role === "admin";
+  const pendingApprovalCount = usePendingApprovalCount(isAdmin);
   const items = isAdmin ? adminNav : asistenNav;
   const title = appName || (isAdmin ? "Admin AP2SC" : "Asisten AP2SC");
   const subtitle = isAdmin ? "Admin Panel" : "Hardware Management";
@@ -96,7 +98,7 @@ export default function AppSidebar({
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  const linkBase = `flex min-h-[44px] items-center gap-3 rounded-xl py-2.5 text-sm font-medium visited:text-current transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 ${
+  const linkBase = `relative flex min-h-[44px] items-center gap-3 rounded-xl py-2.5 text-sm font-medium visited:text-current transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 ${
     isLight
       ? "text-ink-muted hover:bg-surface-raised hover:text-ink focus-visible:ring-blue-500"
       : isAdmin
@@ -129,13 +131,20 @@ export default function AppSidebar({
 
       const Icon = item.icon;
       const accessibleLabel = item.hint || item.label;
+      const badgeCount =
+        isAdmin && item.pendingBadge ? pendingApprovalCount : 0;
+      const badgeText = badgeCount > 99 ? "99+" : String(badgeCount);
+      const navLabel =
+        badgeCount > 0
+          ? `${accessibleLabel}, ${badgeCount} laporan menunggu persetujuan`
+          : accessibleLabel;
 
       return (
         <li key={item.to}>
           <NavLink
             to={item.to}
-            title={compact ? accessibleLabel : undefined}
-            aria-label={compact ? accessibleLabel : undefined}
+            title={compact ? navLabel : undefined}
+            aria-label={compact || badgeCount > 0 ? navLabel : undefined}
             className={({ isActive }) =>
               `${linkBase} ${compact ? "justify-center px-0" : "px-3.5"} ${
                 isActive ? linkActive : ""
@@ -144,6 +153,18 @@ export default function AppSidebar({
           >
             <Icon className="h-5 w-5 shrink-0" />
             <span className={compact ? "sr-only" : "truncate"}>{item.label}</span>
+            {badgeCount > 0 && (
+              <span
+                aria-hidden="true"
+                className={
+                  compact
+                    ? "absolute right-1 top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-none text-white shadow-sm"
+                    : "ml-auto inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-bold leading-none text-white shadow-sm"
+                }
+              >
+                {badgeText}
+              </span>
+            )}
           </NavLink>
         </li>
       );

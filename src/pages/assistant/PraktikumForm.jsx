@@ -898,11 +898,7 @@ function PraktikumFormView({ labCode, kodePraktikum }) {
 
             {/* Quick Suggestion Chips */}
             <div className="flex flex-wrap gap-1.5 mb-3">
-              {[
-                "Semua alat lengkap & kondisi baik",
-                "Perlu penggantian kabel minggu depan",
-                "1 unit PC perlu pengecekan lanjutan",
-              ].map((sug) => (
+              {["Semua alat lengkap & kondisi baik"].map((sug) => (
                 <button
                   key={sug}
                   type="button"

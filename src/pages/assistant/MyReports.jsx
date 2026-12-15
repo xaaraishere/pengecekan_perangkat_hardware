@@ -20,7 +20,7 @@ const NOTE_BY_FILTER = {
   all: "Seluruh laporan yang Anda kirim, terbaru di atas.",
   [APPROVAL_PENDING]: "Laporan yang masih menunggu keputusan admin.",
   [APPROVAL_APPROVED]: "Laporan yang sudah disetujui admin.",
-  [APPROVAL_REJECTED]: "Laporan yang ditolak admin beserta alasannya.",
+  [APPROVAL_REJECTED]: "Laporan yang ditolak admin.",
 };
 
 export default function MyReports() {
@@ -45,19 +45,7 @@ export default function MyReports() {
     {
       key: "status",
       header: "Status",
-      render: (v, row) => (
-        <div className="flex flex-col items-start gap-1">
-          <ApprovalBadge value={v} />
-          {row.alasan && (
-            <span
-              className="max-w-[18rem] whitespace-pre-line text-xs text-rose-300"
-              title={row.alasan}
-            >
-              {row.alasan}
-            </span>
-          )}
-        </div>
-      ),
+      render: (v) => <ApprovalBadge value={v} />,
     },
     {
       key: "aksi",
@@ -89,7 +77,6 @@ export default function MyReports() {
     dosen: r.dosen || "—",
     waktu: r.waktu || "—",
     status: r.persetujuan,
-    alasan: r.alasan,
   }));
 
   const note = loading

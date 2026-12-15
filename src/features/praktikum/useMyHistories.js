@@ -6,7 +6,6 @@ import {
   getDosenName,
   getHistoryId,
   getPertemuan,
-  getRejectionReason,
 } from "./helpers";
 
 export function useMyHistories() {
@@ -36,7 +35,6 @@ export function useMyHistories() {
             dosen: getDosenName(h),
             waktu: h?.waktu ?? "",
             persetujuan: getApprovalStatus(h),
-            alasan: getRejectionReason(h),
           })),
         );
       } catch (e) {

@@ -13,13 +13,13 @@ import {
 } from "@/features/praktikum/constants";
 import { changeStatusApproval } from "@/features/praktikum/api";
 import { useApprovalList } from "@/features/praktikum/useApprovalList";
+import { notifyApprovalChanged } from "@/features/praktikum/usePendingApprovalCount";
 import {
   getApprovalStatus,
   getClassName,
   getDosenName,
   getHistoryId,
   getPertemuan,
-  getRejectionReason,
   getUserName,
 } from "@/features/praktikum/helpers";
 import {
@@ -40,6 +40,7 @@ export default function PersetujuanPelaporan() {
     setBusyId(row.idHistory);
     try {
       await changeStatusApproval(row.idHistory, next, rejectionReason);
+      notifyApprovalChanged();
       await showSuccessAlert(
         "Status diperbarui",
         `Laporan ditandai ${isApprove ? "disetujui" : "ditolak"}.`,
@@ -49,6 +50,7 @@ export default function PersetujuanPelaporan() {
       await showErrorAlert("Gagal mengubah status", e?.message || "Coba lagi.");
       // 409 berarti laporan sudah diproses; muat ulang agar status terbaru tampil.
       reload();
+      notifyApprovalChanged();
     } finally {
       setBusyId("");
     }
@@ -59,7 +61,7 @@ export default function PersetujuanPelaporan() {
     const context = `Laporan ${row.praktikum}, pertemuan ${row.pertemuan}, oleh ${row.asisten}`;
 
     if (!isApprove) {
-      // Backend mewajibkan rejectionReason saat menolak; alasan tampil ke pembuat laporan.
+      // Backend mewajibkan rejectionReason saat menolak; alasan tampil di halaman detail.
       const reason = await showRejectionReasonDialog({
         title: "Tolak laporan?",
         text: `${context} akan ditandai ditolak. Status tidak bisa diubah lagi.`,
@@ -92,19 +94,7 @@ export default function PersetujuanPelaporan() {
     {
       key: "status",
       header: "Status",
-      render: (v, row) => (
-        <div className="flex flex-col items-start gap-1">
-          <ApprovalBadge value={v} />
-          {row.alasan && (
-            <span
-              className="max-w-[18rem] whitespace-pre-line text-xs text-rose-300"
-              title={row.alasan}
-            >
-              {row.alasan}
-            </span>
-          )}
-        </div>
-      ),
+      render: (v) => <ApprovalBadge value={v} />,
     },
     {
       key: "aksi",
@@ -162,7 +152,6 @@ export default function PersetujuanPelaporan() {
     asisten: getUserName(h) || "-",
     waktu: h?.waktu ?? "",
     status: getApprovalStatus(h),
-    alasan: getRejectionReason(h),
   }));
 
   const note = loading

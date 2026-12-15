@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { useRole } from "../contexts/RoleContext";
 import logo from "../assets/images/ap2sc.jpg";
-import { showErrorAlert, Toast } from "@/lib/swal";
+import { showErrorAlert, showSuccessAlert, Toast } from "@/lib/swal";
 
 /** ========== Util: map role backend -> FE ========== */
 function mapRole(raw) {
@@ -40,7 +40,6 @@ const OAUTH_ERROR_MESSAGES = {
   email_not_verified: "Email kampus Anda belum terverifikasi.",
   domain_not_allowed: "Gunakan akun Google @unikom.ac.id.",
   account_conflict: "Email ini sudah terhubung ke akun Google lain.",
-  account_inactive: "Akun Anda belum diaktifkan oleh admin.",
   oauth_failed: "Login Google gagal. Silakan coba lagi.",
 };
 
@@ -222,6 +221,15 @@ export default function Login() {
     );
 
     if (error) {
+      // Akun OAuth baru dibuat nonaktif. Ini bukan kegagalan login, jadi
+      // tampilkan info menunggu konfirmasi admin, bukan alert merah.
+      if (error === "account_inactive") {
+        showSuccessAlert(
+          "Menunggu Konfirmasi Admin",
+          "Akun Google @unikom.ac.id Anda sudah terdaftar. Mohon tunggu admin mengaktifkan akun, lalu login kembali."
+        );
+        return;
+      }
       showErrorAlert(
         "Login Google Gagal",
         OAUTH_ERROR_MESSAGES[error] || OAUTH_ERROR_MESSAGES.oauth_failed

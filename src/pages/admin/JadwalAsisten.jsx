@@ -96,7 +96,9 @@ export default function JadwalAsisten() {
         ? payload.users
         : [];
 
-      const norm = list.map(normalizeUser).filter((u) => !!u.nim);
+      // OAuth (Google) accounts are created with nim: null, so do not
+      // require a NIM or those users never reach the table.
+      const norm = list.map(normalizeUser).filter((u) => !!u.idUser);
 
       const aktif = norm
         .filter((u) => u.isActive === true)
@@ -153,7 +155,7 @@ export default function JadwalAsisten() {
     let base = users.map((u, i) => ({
       no: i + 1,
       idUser: u.idUser,
-      nim: u.nim,
+      nim: u.nim || "-",
       nama: u.nama,
       email: u.email || "-",
       role: u.role || "other",

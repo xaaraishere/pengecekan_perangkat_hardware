@@ -6,12 +6,11 @@ import React, {
   useCallback,
   useRef,
 } from "react";
-import { useNavigate } from "react-router-dom";
 import { Table } from "@/components/ui/DataTable";
+import { apiPut } from "@/lib/apiClient";
+import { Toast, showConfirmDialog } from "@/lib/swal";
 
 export default function DaftarAsisten() {
-  const navigate = useNavigate();
-
   const [tab, setTab] = useState("list"); // "list" | "aktivasi"
   const [q, setQ] = useState("");
   const [roleFilter, setRoleFilter] = useState("ALL"); // ALL | admin | asisten
@@ -20,6 +19,7 @@ export default function DaftarAsisten() {
   const [pending, setPending] = useState([]); // semua user pending
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [deactivatingId, setDeactivatingId] = useState(null);
 
   const API_BASE = import.meta.env.VITE_API_URL || "";
   const NGROK_HEADERS = { "ngrok-skip-browser-warning": "true" };
@@ -98,7 +98,9 @@ export default function DaftarAsisten() {
         ? payload.users
         : [];
 
-      const norm = list.map(normalizeUser).filter((u) => !!u.nim);
+      // OAuth (Google) accounts are created with nim: null, so do not
+      // require a NIM or those users never reach the table.
+      const norm = list.map(normalizeUser).filter((u) => !!u.idUser);
 
       const aktif = norm
         .filter((u) => u.isActive === true)
@@ -126,6 +128,45 @@ export default function DaftarAsisten() {
     fetchAllUsers();
   }, [fetchAllUsers]);
 
+  // Nonaktifkan
+  const handleDeactivate = useCallback(
+    async (idUser) => {
+      const ok = await showConfirmDialog({
+        title: "Nonaktifkan pengguna?",
+        text: "Pengguna yang dinonaktifkan tidak bisa login sampai diaktifkan kembali.",
+        confirmButtonText: "Ya, Nonaktifkan",
+      });
+      if (!ok) return;
+
+      setDeactivatingId(idUser);
+      try {
+        await apiPut(`/auth/deactivate/${encodeURIComponent(idUser)}`, {});
+        const item = users.find((u) => u.idUser === idUser);
+        setUsers((prev) => prev.filter((u) => u.idUser !== idUser));
+        if (item) {
+          setPending((prev) => {
+            if (prev.some((x) => x.idUser === idUser)) return prev;
+            return [
+              ...prev,
+              { ...item, isActive: false, status: "Pending" },
+            ].sort((a, b) => String(a.nim).localeCompare(String(b.nim)));
+          });
+        }
+        Toast.fire({ icon: "success", title: "Pengguna dinonaktifkan" });
+      } catch (e) {
+        console.error(e);
+        Toast.fire({
+          icon: "error",
+          title: e?.message || "Gagal menonaktifkan pengguna",
+        });
+        fetchAllUsers();
+      } finally {
+        setDeactivatingId(null);
+      }
+    },
+    [users, fetchAllUsers]
+  );
+
   // COLUMNS: List (semua user aktif)
   const columnsList = useMemo(
     () => [
@@ -134,25 +175,24 @@ export default function DaftarAsisten() {
       { key: "nama", header: "Nama" },
       { key: "email", header: "Email" },
       { key: "role", header: "Role" },
-      // tombol aktivitas di-nonaktifkan
-      // {
-      //   key: "aksi",
-      //   header: "",
-      //   render: (_, row) => (
-      //     <div className="flex justify-end">
-      //       <button
-      //         type="button"
-      //         onClick={() => navigate(`/daftar_asisten/${row.nim}/aktivitas`)}
-      //         className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-semibold text-ink hover:bg-slate-600"
-      //         aria-label={`Lihat aktivitas ${row.nama}`}
-      //       >
-      //         Lihat Aktivitas
-      //       </button>
-      //     </div>
-      //   ),
-      // },
+      {
+        key: "aksi",
+        header: "",
+        render: (_, row) => (
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => handleDeactivate(row.idUser)}
+              disabled={deactivatingId === row.idUser}
+              className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+            >
+              {deactivatingId === row.idUser ? "Memproses..." : "Nonaktifkan"}
+            </button>
+          </div>
+        ),
+      },
     ],
-    [navigate]
+    [deactivatingId, handleDeactivate]
   );
 
   // COLUMNS: Pending (semua user status Pending)
@@ -237,7 +277,7 @@ export default function DaftarAsisten() {
     let base = users.map((u, i) => ({
       no: i + 1,
       idUser: u.idUser,
-      nim: u.nim,
+      nim: u.nim || "-",
       nama: u.nama,
       email: u.email || "-",
       role: u.role || "other",
@@ -263,7 +303,7 @@ export default function DaftarAsisten() {
     let base = pending.map((u, i) => ({
       no: i + 1,
       idUser: u.idUser,
-      nim: u.nim,
+      nim: u.nim || "-",
       nama: u.nama,
       email: u.email,
       role: u.role || "other",

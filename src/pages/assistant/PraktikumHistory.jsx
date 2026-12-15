@@ -58,10 +58,7 @@ function PraktikumHistoryView({
         render: (v, row) => (
           <div className="flex flex-col items-start gap-1">
             <StatusBadge value={v} />
-            {/* Alasan penolakan lengkap tampil di halaman detail (banner). */}
-            <span title={row.alasan || undefined}>
-              <ApprovalBadge value={row.persetujuan} />
-            </span>
+            <ApprovalBadge value={row.persetujuan} />
           </div>
         ),
       };
