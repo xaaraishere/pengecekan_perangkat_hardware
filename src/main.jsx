@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { ThemeProvider } from './contexts/ThemeContext.jsx'
+import { installAuthInterceptor } from './lib/authSession'
+
+installAuthInterceptor();
 
 // Register PWA Service Worker (production only). In dev, a service worker
 // serves Vite modules from cache, so code changes appear to have no effect.

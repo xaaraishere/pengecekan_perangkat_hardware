@@ -51,14 +51,15 @@ export default function JadwalAsisten() {
       u?.userRole;
     const role = mapRoleFromId(idRole);
 
-    const isActiveRaw =
-      u?.isActive ?? u?.active ?? u?.is_active ?? u?.isApproved ?? u?.approved;
-    const isActive =
-      typeof isActiveRaw === "boolean"
-        ? isActiveRaw
-        : ["1", "true", "TRUE", "True"].includes(String(isActiveRaw));
-
-    const status = isActive ? "Active" : "Pending";
+    const rawStatus = String(u?.status ?? "").trim().toUpperCase();
+    const status = ["PENDING", "ACTIVE", "REJECTED", "DISABLED"].includes(
+      rawStatus
+    )
+      ? rawStatus
+      : u?.isActive === true
+      ? "ACTIVE"
+      : "PENDING";
+    const isActive = status === "ACTIVE";
 
     return { idUser, nim, nama, email, role, status, isActive };
   };

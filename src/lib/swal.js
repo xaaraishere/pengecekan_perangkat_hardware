@@ -133,6 +133,8 @@ export const showRejectionReasonDialog = async ({
   title = "Tolak laporan?",
   text = "Status tidak bisa diubah lagi.",
   confirmButtonText = "Ya, Tolak",
+  placeholder = "Contoh: Foto tanda tangan tidak terbaca, mohon unggah ulang.",
+  required = true,
 } = {}) => {
   const theme = swalTheme();
   const result = await Swal.fire({
@@ -144,15 +146,14 @@ export const showRejectionReasonDialog = async ({
     title,
     text,
     input: "textarea",
-    inputPlaceholder:
-      "Contoh: Foto tanda tangan tidak terbaca, mohon unggah ulang.",
+    inputPlaceholder: placeholder,
     inputAttributes: {
       maxlength: 1000,
       "aria-label": "Alasan penolakan",
     },
     inputValidator: (value) => {
       const v = String(value || "").trim();
-      if (!v) return "Alasan penolakan wajib diisi.";
+      if (required && !v) return "Alasan penolakan wajib diisi.";
       if (v.length > 1000) return "Alasan penolakan maksimal 1000 karakter.";
       return null;
     },
@@ -164,7 +165,7 @@ export const showRejectionReasonDialog = async ({
     reverseButtons: true,
   });
 
-  return result.isConfirmed ? String(result.value || "").trim() : "";
+  return result.isConfirmed ? String(result.value || "").trim() : null;
 };
 
 export default Swal;
